@@ -50,9 +50,8 @@
     {
       "nome": "Google DeepMind",
       "url": [
-        "https://deepmind.google/blog/feed/basic/",
-        "https://deepmind.com/blog/feed/basic/",
-        "https://deepmind.google/blog/rss.xml"
+        "https://blog.google/technology/google-deepmind/rss/",
+        "https://deepmind.google/blog/feed/basic/"
       ],
       "lingua": "en",
       "ambito": "int",
