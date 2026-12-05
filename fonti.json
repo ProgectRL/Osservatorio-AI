@@ -1,0 +1,636 @@
+{
+  "_nota": "Elenco delle fonti e dei temi dell'Osservatorio AI. Lo script strumenti/raccogli_feed.py lo legge a ogni esecuzione. 'attiva': false sospende una fonte. 'tipo' è ufficiale (blog delle aziende), notizie o analisi. 'filtra': true tiene solo gli articoli che parlano di intelligenza artificiale (parole in 'filtro_ai'): serve per i siti di tecnologia generalista. 'aggregatore': true indica Google News (si mostra la testata originale). Nelle parole chiave, il simbolo = davanti indica la parola intera, ! la parola intera con maiuscole esatte (AI, non la preposizione 'ai'); altrimenti si cerca l'inizio di parola.",
+  "fonti": [
+    {
+      "nome": "Anthropic",
+      "url": [
+        "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml",
+        "https://raw.githubusercontent.com/taobojlen/anthropic-rss-feed/main/anthropic_news_rss.xml"
+      ],
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "ufficiale",
+      "nota": "Anthropic non pubblica un feed RSS: si usa una copia del blog aggiornata da un progetto open source."
+    },
+    {
+      "nome": "Anthropic Engineering",
+      "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "ufficiale"
+    },
+    {
+      "nome": "OpenAI",
+      "url": [
+        "https://openai.com/news/rss.xml",
+        "https://openai.com/blog/rss.xml"
+      ],
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "ufficiale"
+    },
+    {
+      "nome": "Google AI",
+      "url": [
+        "https://blog.google/technology/ai/rss/"
+      ],
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "ufficiale"
+    },
+    {
+      "nome": "Google Gemini",
+      "url": [
+        "https://blog.google/products/gemini/rss/"
+      ],
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "ufficiale"
+    },
+    {
+      "nome": "Google DeepMind",
+      "url": [
+        "https://deepmind.google/blog/rss.xml",
+        "https://deepmind.google/discover/blog/rss.xml"
+      ],
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "ufficiale"
+    },
+    {
+      "nome": "Microsoft AI",
+      "url": "https://blogs.microsoft.com/ai/feed/",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "ufficiale"
+    },
+    {
+      "nome": "Microsoft Copilot",
+      "url": "https://www.microsoft.com/en-us/microsoft-copilot/blog/feed/",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "ufficiale"
+    },
+    {
+      "nome": "GitHub Copilot",
+      "url": "https://github.blog/ai-and-ml/github-copilot/feed/",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "ufficiale"
+    },
+    {
+      "nome": "GitHub Changelog",
+      "url": "https://github.blog/changelog/feed/",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "ufficiale",
+      "filtra": true
+    },
+    {
+      "nome": "NVIDIA Blog",
+      "url": "https://blogs.nvidia.com/feed/",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "ufficiale"
+    },
+    {
+      "nome": "NVIDIA Newsroom",
+      "url": "https://nvidianews.nvidia.com/releases.xml",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "ufficiale"
+    },
+    {
+      "nome": "TechCrunch AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie"
+    },
+    {
+      "nome": "The Verge AI",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie"
+    },
+    {
+      "nome": "Ars Technica AI",
+      "url": "https://arstechnica.com/ai/feed/",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie"
+    },
+    {
+      "nome": "VentureBeat AI",
+      "url": "https://venturebeat.com/category/ai/feed/",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie"
+    },
+    {
+      "nome": "The Decoder",
+      "url": "https://the-decoder.com/feed/",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie"
+    },
+    {
+      "nome": "Wired AI",
+      "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie"
+    },
+    {
+      "nome": "The Register AI",
+      "url": "https://www.theregister.com/software/ai_ml/headlines.atom",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie"
+    },
+    {
+      "nome": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/feeds/all",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie",
+      "filtra": true
+    },
+    {
+      "nome": "9to5Google Gemini",
+      "url": "https://9to5google.com/guides/google-gemini/feed/",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie"
+    },
+    {
+      "nome": "Windows Central",
+      "url": "https://www.windowscentral.com/feeds/all",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie",
+      "filtra": true
+    },
+    {
+      "nome": "Google News · Anthropic",
+      "url": "https://news.google.com/rss/search?q=Anthropic+OR+%22Claude+AI%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie",
+      "aggregatore": true
+    },
+    {
+      "nome": "Google News · OpenAI",
+      "url": "https://news.google.com/rss/search?q=OpenAI+OR+ChatGPT+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie",
+      "aggregatore": true
+    },
+    {
+      "nome": "Google News · Gemini",
+      "url": "https://news.google.com/rss/search?q=%22Google+Gemini%22+OR+DeepMind+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie",
+      "aggregatore": true
+    },
+    {
+      "nome": "Google News · Copilot",
+      "url": "https://news.google.com/rss/search?q=%22Microsoft+Copilot%22+OR+%22GitHub+Copilot%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie",
+      "aggregatore": true
+    },
+    {
+      "nome": "Google News · Nvidia",
+      "url": "https://news.google.com/rss/search?q=Nvidia+AI+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "notizie",
+      "aggregatore": true
+    },
+    {
+      "nome": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "analisi"
+    },
+    {
+      "nome": "Simon Willison",
+      "url": "https://simonwillison.net/atom/everything/",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "analisi",
+      "filtra": true
+    },
+    {
+      "nome": "Import AI",
+      "url": "https://importai.substack.com/feed",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "analisi"
+    },
+    {
+      "nome": "Interconnects",
+      "url": "https://www.interconnects.ai/feed",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "analisi"
+    },
+    {
+      "nome": "One Useful Thing",
+      "url": "https://www.oneusefulthing.org/feed",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "analisi"
+    },
+    {
+      "nome": "Understanding AI",
+      "url": "https://www.understandingai.org/feed",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "analisi"
+    },
+    {
+      "nome": "Stratechery",
+      "url": "https://stratechery.com/feed/",
+      "lingua": "en",
+      "ambito": "int",
+      "tipo": "analisi",
+      "filtra": true
+    },
+    {
+      "nome": "AI4Business",
+      "url": "https://www.ai4business.it/feed/",
+      "lingua": "it",
+      "ambito": "ita",
+      "tipo": "notizie"
+    },
+    {
+      "nome": "Agenda Digitale",
+      "url": "https://www.agendadigitale.eu/feed/",
+      "lingua": "it",
+      "ambito": "ita",
+      "tipo": "analisi",
+      "filtra": true
+    },
+    {
+      "nome": "Wired Italia",
+      "url": "https://www.wired.it/feed/rss",
+      "lingua": "it",
+      "ambito": "ita",
+      "tipo": "notizie",
+      "filtra": true
+    },
+    {
+      "nome": "Il Post Tecnologia",
+      "url": "https://www.ilpost.it/tecnologia/feed/",
+      "lingua": "it",
+      "ambito": "ita",
+      "tipo": "notizie",
+      "filtra": true
+    },
+    {
+      "nome": "ANSA Tecnologia",
+      "url": "https://www.ansa.it/sito/notizie/tecnologia/tecnologia_rss.xml",
+      "lingua": "it",
+      "ambito": "ita",
+      "tipo": "notizie",
+      "filtra": true
+    },
+    {
+      "nome": "Sole 24 Ore Tecnologia",
+      "url": "https://www.ilsole24ore.com/rss/tecnologia.xml",
+      "lingua": "it",
+      "ambito": "ita",
+      "tipo": "notizie",
+      "filtra": true
+    },
+    {
+      "nome": "HDblog",
+      "url": "https://www.hdblog.it/feed/",
+      "lingua": "it",
+      "ambito": "ita",
+      "tipo": "notizie",
+      "filtra": true
+    },
+    {
+      "nome": "DDay.it",
+      "url": "https://www.dday.it/rss",
+      "lingua": "it",
+      "ambito": "ita",
+      "tipo": "notizie",
+      "filtra": true
+    },
+    {
+      "nome": "Punto Informatico",
+      "url": "https://www.punto-informatico.it/feed/",
+      "lingua": "it",
+      "ambito": "ita",
+      "tipo": "notizie",
+      "filtra": true
+    },
+    {
+      "nome": "Hardware Upgrade",
+      "url": "https://www.hwupgrade.it/rss_hwup.xml",
+      "lingua": "it",
+      "ambito": "ita",
+      "tipo": "notizie",
+      "filtra": true
+    },
+    {
+      "nome": "Tom's Hardware Italia",
+      "url": "https://www.tomshw.it/feed",
+      "lingua": "it",
+      "ambito": "ita",
+      "tipo": "notizie",
+      "filtra": true
+    },
+    {
+      "nome": "Google News · AI in italiano",
+      "url": "https://news.google.com/rss/search?q=%22intelligenza+artificiale%22+OR+OpenAI+OR+Anthropic+OR+Gemini+OR+Copilot+OR+Nvidia+when:7d&hl=it&gl=IT&ceid=IT:it",
+      "lingua": "it",
+      "ambito": "ita",
+      "tipo": "notizie",
+      "aggregatore": true
+    }
+  ],
+  "temi": [
+    {
+      "id": "anthropic",
+      "nome": "Anthropic",
+      "parole": [
+        "anthropic",
+        "=claude",
+        "claude code",
+        "claude opus",
+        "claude sonnet",
+        "claude haiku",
+        "dario amodei",
+        "amodei"
+      ]
+    },
+    {
+      "id": "openai",
+      "nome": "OpenAI",
+      "parole": [
+        "openai",
+        "open ai",
+        "chatgpt",
+        "=gpt",
+        "gpt-",
+        "sora",
+        "codex",
+        "altman",
+        "=dall-e",
+        "o3-",
+        "=o3",
+        "=o4"
+      ]
+    },
+    {
+      "id": "google",
+      "nome": "Gemini e Google",
+      "parole": [
+        "gemini",
+        "deepmind",
+        "=bard",
+        "google ai",
+        "notebooklm",
+        "=veo",
+        "imagen",
+        "hassabis",
+        "pichai",
+        "=gemma",
+        "alphafold",
+        "=tpu",
+        "=tpus"
+      ]
+    },
+    {
+      "id": "microsoft",
+      "nome": "Copilot e Microsoft",
+      "parole": [
+        "copilot",
+        "microsoft",
+        "github",
+        "azure",
+        "nadella",
+        "suleyman",
+        "=bing"
+      ]
+    },
+    {
+      "id": "nvidia",
+      "nome": "Nvidia",
+      "parole": [
+        "nvidia",
+        "jensen huang",
+        "=cuda",
+        "blackwell",
+        "=rubin",
+        "geforce",
+        "=h100",
+        "=h200",
+        "=b200",
+        "=gb200",
+        "dgx"
+      ]
+    },
+    {
+      "id": "altri",
+      "nome": "Altri laboratori",
+      "parole": [
+        "meta ai",
+        "=llama",
+        "mistral",
+        "deepseek",
+        "=xai",
+        "=grok",
+        "musk",
+        "apple intelligence",
+        "amazon nova",
+        "bedrock",
+        "perplexity",
+        "hugging face",
+        "huggingface",
+        "qwen",
+        "alibaba",
+        "cohere",
+        "safe superintelligence",
+        "=sutskever"
+      ]
+    },
+    {
+      "id": "chip",
+      "nome": "Chip e data center",
+      "parole": [
+        "chip",
+        "semicondutt",
+        "semiconductor",
+        "=gpu",
+        "=gpus",
+        "data center",
+        "datacenter",
+        "=tsmc",
+        "=amd",
+        "=intel",
+        "stargate",
+        "supercomput",
+        "=hbm"
+      ]
+    },
+    {
+      "id": "regole",
+      "nome": "Regole e politica",
+      "parole": [
+        "ai act",
+        "regolament",
+        "regulat",
+        "normativ",
+        "=legge",
+        "=law",
+        "=laws",
+        "antitrust",
+        "garante",
+        "privacy",
+        "copyright",
+        "lawsuit",
+        "=court",
+        "tribunal",
+        "commissione europea",
+        "european commission",
+        "=senate",
+        "senato",
+        "congress",
+        "=ban",
+        "export control",
+        "=leggi"
+      ]
+    },
+    {
+      "id": "sicurezza",
+      "nome": "Sicurezza e rischi",
+      "parole": [
+        "sicurezza",
+        "safety",
+        "=safe",
+        "alignment",
+        "allineamento",
+        "rischi",
+        "=risk",
+        "=risks",
+        "jailbreak",
+        "deepfake",
+        "disinformaz",
+        "misinformation",
+        "cybersecur",
+        "vulnerab",
+        "malware",
+        "bioweapon"
+      ]
+    },
+    {
+      "id": "lavoro",
+      "nome": "Lavoro e società",
+      "parole": [
+        "lavoro",
+        "lavorator",
+        "=jobs",
+        "employment",
+        "occupazion",
+        "scuola",
+        "school",
+        "educat",
+        "istruzion",
+        "student",
+        "sanità",
+        "health",
+        "medic",
+        "artisti",
+        "artist"
+      ]
+    },
+    {
+      "id": "affari",
+      "nome": "Affari e investimenti",
+      "parole": [
+        "investiment",
+        "investment",
+        "funding",
+        "finanziament",
+        "valutazione",
+        "valuation",
+        "miliard",
+        "billion",
+        "=ipo",
+        "acquisizion",
+        "acquisition",
+        "acquir",
+        "borsa",
+        "stock",
+        "shares",
+        "revenue",
+        "ricavi",
+        "fatturato",
+        "trimestral",
+        "quarter",
+        "partnership",
+        "=deal"
+      ]
+    }
+  ],
+  "filtro_ai": [
+    "!AI",
+    "!IA",
+    "!A.I.",
+    "!I.A.",
+    "!AGI",
+    "intelligenza artificiale",
+    "intelligenze artificiali",
+    "artificial intelligence",
+    "machine learning",
+    "apprendimento automatico",
+    "deep learning",
+    "rete neurale",
+    "neural",
+    "=llm",
+    "=llms",
+    "large language model",
+    "modello linguistic",
+    "modelli linguistic",
+    "generativ",
+    "chatbot",
+    "chatgpt",
+    "openai",
+    "anthropic",
+    "=claude",
+    "gemini",
+    "deepmind",
+    "copilot",
+    "nvidia",
+    "=gpt",
+    "gpt-",
+    "sora",
+    "mistral",
+    "=llama",
+    "deepseek",
+    "=grok",
+    "=xai",
+    "perplexity",
+    "hugging face",
+    "agentic",
+    "agente ai",
+    "agenti ai",
+    "ai agent",
+    "agenti di ia",
+    "=gpu",
+    "=gpus",
+    "=cuda",
+    "blackwell"
+  ]
+}
