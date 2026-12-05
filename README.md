@@ -26,7 +26,8 @@ stessa struttura, stesso funzionamento, fonti e temi dedicati all'AI.
 | **Notizie** | TechCrunch, The Verge, Ars Technica, VentureBeat, The Decoder, Wired, The Register… e le testate italiane (Wired Italia, Il Post, ANSA, Sole 24 Ore, HDblog, DDay, Punto Informatico…) |
 | **Analisi** | MIT Technology Review, Simon Willison, Import AI, Interconnects, One Useful Thing, Understanding AI, Stratechery, Agenda Digitale |
 
-In più, Google News per ciascuna delle cinque aziende (in inglese) e una ricerca in italiano:
+In più, una rassegna stampa (Google News, con Bing News di riserva) per ciascuna delle cinque
+aziende e una in italiano:
 sul sito compare il nome della testata originale.
 
 Anthropic non pubblica un feed RSS: si usa la copia del suo blog mantenuta dal progetto open
@@ -50,7 +51,7 @@ Modifica `fonti.json` direttamente da GitHub. Ogni fonte ha:
 | `ambito` | `ita` (fonte italiana) o `int` (internazionale)      |
 | `tipo`   | `ufficiale`, `notizie` o `analisi`                   |
 | `filtra` | `true` per tenere solo gli articoli sull'AI (siti di tecnologia generalisti) |
-| `aggregatore` | `true` per Google News: si mostra la testata originale |
+| `aggregatore` | `true` per le rassegne (Google News, Bing News): si mostra la testata originale |
 | `attiva` | `false` per sospendere la fonte senza cancellarla    |
 
 Al salvataggio parte subito un aggiornamento. Nello stesso file ci sono i **temi** e

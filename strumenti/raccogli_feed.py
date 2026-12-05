@@ -163,11 +163,16 @@ def normalizza(fonte: dict, voci, filtro: FiltroAI | None) -> list[dict]:
         categorie = [testo_pulito(t.get("term")) for t in v.get("tags", []) if t.get("term")]
         via = None
         if fonte.get("aggregatore"):
-            # Google News: "Titolo - Testata"; l'anteprima è solo un elenco di link
-            via = testo_pulito((v.get("source") or {}).get("title")) or None
+            # Google News: "Titolo - Testata", anteprima fatta solo di link.
+            # Bing News: link di reindirizzamento con l'indirizzo vero nel parametro url.
+            via = testo_pulito((v.get("source") or {}).get("title") or v.get("news_source")) or None
             if via and titolo.endswith(" - " + via):
                 titolo = titolo[: -len(via) - 3].strip()
-            desc = ""
+            if "news.google.com" in link:
+                desc = ""
+            elif "bing.com" in link:
+                vero = urllib.parse.parse_qs(urllib.parse.urlparse(link).query).get("url", [""])[0]
+                link = link_sicuro(vero) or link
         # siti generalisti: si tengono solo gli articoli sull'intelligenza artificiale
         if fonte.get("filtra") and filtro is not None:
             if not filtro.trova(" ".join([titolo, testo_pulito(desc), " ".join(categorie)])):

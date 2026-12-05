@@ -1,5 +1,5 @@
 {
-  "_nota": "Elenco delle fonti e dei temi dell'Osservatorio AI. Lo script strumenti/raccogli_feed.py lo legge a ogni esecuzione. 'attiva': false sospende una fonte. 'tipo' è ufficiale (blog delle aziende), notizie o analisi. 'filtra': true tiene solo gli articoli che parlano di intelligenza artificiale (parole in 'filtro_ai'): serve per i siti di tecnologia generalista. 'aggregatore': true indica Google News (si mostra la testata originale). Nelle parole chiave, il simbolo = davanti indica la parola intera, ! la parola intera con maiuscole esatte (AI, non la preposizione 'ai'); altrimenti si cerca l'inizio di parola.",
+  "_nota": "Elenco delle fonti e dei temi dell'Osservatorio AI. Lo script strumenti/raccogli_feed.py lo legge a ogni esecuzione. 'attiva': false sospende una fonte. 'tipo' è ufficiale (blog delle aziende), notizie o analisi. 'filtra': true tiene solo gli articoli che parlano di intelligenza artificiale (parole in 'filtro_ai'): serve per i siti di tecnologia generalista. 'aggregatore': true indica una rassegna (Google News, con Bing News di riserva): si mostra la testata originale. Nelle parole chiave, il simbolo = davanti indica la parola intera, ! la parola intera con maiuscole esatte (AI, non la preposizione 'ai'); altrimenti si cerca l'inizio di parola.",
   "fonti": [
     {
       "nome": "Anthropic",
@@ -50,26 +50,34 @@
     {
       "nome": "Google DeepMind",
       "url": [
-        "https://deepmind.google/blog/rss.xml",
-        "https://deepmind.google/discover/blog/rss.xml"
+        "https://deepmind.google/blog/feed/basic/",
+        "https://deepmind.com/blog/feed/basic/",
+        "https://deepmind.google/blog/rss.xml"
       ],
       "lingua": "en",
       "ambito": "int",
       "tipo": "ufficiale"
     },
     {
-      "nome": "Microsoft AI",
-      "url": "https://blogs.microsoft.com/ai/feed/",
+      "nome": "Microsoft News",
+      "url": [
+        "https://news.microsoft.com/source/feed/",
+        "https://blogs.microsoft.com/feed/"
+      ],
       "lingua": "en",
       "ambito": "int",
-      "tipo": "ufficiale"
+      "tipo": "ufficiale",
+      "filtra": true
     },
     {
-      "nome": "Microsoft Copilot",
-      "url": "https://www.microsoft.com/en-us/microsoft-copilot/blog/feed/",
+      "nome": "Microsoft 365 Blog",
+      "url": [
+        "https://www.microsoft.com/en-us/microsoft-365/blog/feed/"
+      ],
       "lingua": "en",
       "ambito": "int",
-      "tipo": "ufficiale"
+      "tipo": "ufficiale",
+      "filtra": true
     },
     {
       "nome": "GitHub Copilot",
@@ -123,7 +131,10 @@
     },
     {
       "nome": "VentureBeat AI",
-      "url": "https://venturebeat.com/category/ai/feed/",
+      "url": [
+        "https://venturebeat.com/category/ai/feed/",
+        "https://feeds.feedburner.com/venturebeat/SZYF"
+      ],
       "lingua": "en",
       "ambito": "int",
       "tipo": "notizie"
@@ -158,11 +169,12 @@
       "filtra": true
     },
     {
-      "nome": "9to5Google Gemini",
-      "url": "https://9to5google.com/guides/google-gemini/feed/",
+      "nome": "9to5Google",
+      "url": "https://9to5google.com/feed/",
       "lingua": "en",
       "ambito": "int",
-      "tipo": "notizie"
+      "tipo": "notizie",
+      "filtra": true
     },
     {
       "nome": "Windows Central",
@@ -173,40 +185,55 @@
       "filtra": true
     },
     {
-      "nome": "Google News · Anthropic",
-      "url": "https://news.google.com/rss/search?q=Anthropic+OR+%22Claude+AI%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "nome": "Rassegna · Anthropic",
+      "url": [
+        "https://news.google.com/rss/search?q=Anthropic+OR+%22Claude+AI%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+        "https://www.bing.com/news/search?q=Anthropic+Claude&format=rss&setlang=en&cc=US"
+      ],
       "lingua": "en",
       "ambito": "int",
       "tipo": "notizie",
       "aggregatore": true
     },
     {
-      "nome": "Google News · OpenAI",
-      "url": "https://news.google.com/rss/search?q=OpenAI+OR+ChatGPT+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "nome": "Rassegna · OpenAI",
+      "url": [
+        "https://news.google.com/rss/search?q=OpenAI+OR+ChatGPT+when:7d&hl=en-US&gl=US&ceid=US:en",
+        "https://www.bing.com/news/search?q=OpenAI&format=rss&setlang=en&cc=US"
+      ],
       "lingua": "en",
       "ambito": "int",
       "tipo": "notizie",
       "aggregatore": true
     },
     {
-      "nome": "Google News · Gemini",
-      "url": "https://news.google.com/rss/search?q=%22Google+Gemini%22+OR+DeepMind+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "nome": "Rassegna · Gemini",
+      "url": [
+        "https://news.google.com/rss/search?q=%22Google+Gemini%22+OR+DeepMind+when:7d&hl=en-US&gl=US&ceid=US:en",
+        "https://www.bing.com/news/search?q=Google+Gemini&format=rss&setlang=en&cc=US"
+      ],
       "lingua": "en",
       "ambito": "int",
       "tipo": "notizie",
       "aggregatore": true
     },
     {
-      "nome": "Google News · Copilot",
-      "url": "https://news.google.com/rss/search?q=%22Microsoft+Copilot%22+OR+%22GitHub+Copilot%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "nome": "Rassegna · Copilot",
+      "url": [
+        "https://news.google.com/rss/search?q=%22Microsoft+Copilot%22+OR+%22GitHub+Copilot%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+        "https://www.bing.com/news/search?q=Microsoft+Copilot&format=rss&setlang=en&cc=US"
+      ],
       "lingua": "en",
       "ambito": "int",
       "tipo": "notizie",
       "aggregatore": true
     },
     {
-      "nome": "Google News · Nvidia",
-      "url": "https://news.google.com/rss/search?q=Nvidia+AI+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "nome": "Rassegna · Nvidia",
+      "url": [
+        "https://news.google.com/rss/search?q=Nvidia+AI+when:7d&hl=en-US&gl=US&ceid=US:en",
+        "https://www.bing.com/news/search?q=Nvidia+AI&format=rss&setlang=en&cc=US"
+      ],
       "lingua": "en",
       "ambito": "int",
       "tipo": "notizie",
@@ -229,7 +256,10 @@
     },
     {
       "nome": "Import AI",
-      "url": "https://importai.substack.com/feed",
+      "url": [
+        "https://jack-clark.net/feed/",
+        "https://importai.substack.com/feed"
+      ],
       "lingua": "en",
       "ambito": "int",
       "tipo": "analisi"
@@ -340,7 +370,9 @@
       "lingua": "it",
       "ambito": "ita",
       "tipo": "notizie",
-      "filtra": true
+      "filtra": true,
+      "attiva": false,
+      "nota": "Blocca i lettori automatici (errore 403 da GitHub Actions)."
     },
     {
       "nome": "Tom's Hardware Italia",
@@ -351,8 +383,11 @@
       "filtra": true
     },
     {
-      "nome": "Google News · AI in italiano",
-      "url": "https://news.google.com/rss/search?q=%22intelligenza+artificiale%22+OR+OpenAI+OR+Anthropic+OR+Gemini+OR+Copilot+OR+Nvidia+when:7d&hl=it&gl=IT&ceid=IT:it",
+      "nome": "Rassegna · AI in italiano",
+      "url": [
+        "https://news.google.com/rss/search?q=%22intelligenza+artificiale%22+OR+OpenAI+OR+Anthropic+OR+Gemini+OR+Copilot+OR+Nvidia+when:7d&hl=it&gl=IT&ceid=IT:it",
+        "https://www.bing.com/news/search?q=intelligenza+artificiale&format=rss&setlang=it&cc=IT"
+      ],
       "lingua": "it",
       "ambito": "ita",
       "tipo": "notizie",
